@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Petualangan Negosiator Ulung – Bab IV Teks Negosiasi</title>
+<style>
+:root{
+  --c1:#e8590c; --c2:#0b9a8d; --c3:#fff1e6; --ink:#1f2a44; --muted:#5b6785;
+  --ok:#1f9d55; --okbg:#e3f8ea; --no:#d64545; --nobg:#fde8e8; --card:#ffffff;
+  --radius:18px; --shadow:0 8px 24px rgba(31,42,68,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Nunito","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);
+  background:linear-gradient(135deg,var(--c3) 0%,#fffdf6 55%,#eef7ff 100%);min-height:100vh;overflow-x:hidden;
+  font-size:clamp(15px,1.55vw,19px);line-height:1.5;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer;border:none}
+.app{max-width:1280px;margin:0 auto;padding:clamp(10px,1.6vw,22px);min-height:100vh;display:flex;flex-direction:column}
+/* top bar */
+.topbar{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:var(--radius);padding:10px 16px;box-shadow:var(--shadow);margin-bottom:14px}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--c1),var(--c2));display:grid;place-items:center;color:#fff;font-size:24px;flex:none}
+.topbar h1{font-size:clamp(15px,1.6vw,20px);font-weight:800;line-height:1.2}
+.topbar small{display:block;color:var(--muted);font-weight:600;font-size:.78em}
+.steps{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.step{padding:6px 12px;border-radius:999px;background:#eef1f7;color:var(--muted);font-weight:700;font-size:.8em;white-space:nowrap}
+.step.on{background:var(--c1);color:#fff}
+.step.done{background:var(--okbg);color:var(--ok)}
+.chip{background:#fff6d6;color:#8a5a00;font-weight:800;padding:6px 12px;border-radius:999px;font-size:.85em;white-space:nowrap}
+.screen{display:none;flex:1;animation:fade .35s ease}
+.screen.show{display:flex}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(16px,2.2vw,30px)}
+.btn{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;font-weight:800;font-size:1em;padding:14px 26px;border-radius:14px;min-height:52px;box-shadow:0 6px 14px rgba(0,0,0,.15);transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--c1);border:3px solid var(--c1);box-shadow:none}
+.btn.small{padding:10px 18px;min-height:46px;font-size:.92em}
+/* start */
+#start{gap:18px;align-items:stretch}
+.hero{flex:1.25;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;position:relative;overflow:hidden}
+.hero .badge{display:inline-block;background:rgba(255,255,255,.22);padding:6px 14px;border-radius:999px;font-weight:800;font-size:.85em;margin-bottom:12px;align-self:flex-start}
+.hero h2{font-size:clamp(26px,3.6vw,46px);line-height:1.1;font-weight:900;margin-bottom:10px}
+.hero p{font-size:1.02em;opacity:.95;max-width:34em}
+.hero .dev{margin-top:22px;background:rgba(255,255,255,.16);border-radius:14px;padding:12px 16px;font-size:.92em}
+.hero .dev b{font-size:1.08em}
+.hero .bubble{position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}
+.howto{flex:1;display:flex;flex-direction:column;gap:12px}
+.howto h3{font-size:1.2em;color:var(--c1)}
+.howto ol{padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
+.howto label{font-weight:800;font-size:.95em}
+.howto input{width:100%;font-size:1.05em;padding:13px 14px;border-radius:12px;border:2px solid #d5dbe8;font-family:inherit;margin-top:6px}
+.howto input:focus{outline:none;border-color:var(--c1)}
+/* tp */
+.wrapcol{flex:1;display:flex;flex-direction:column;gap:14px}
+.sectionTitle{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sectionTitle h2{font-size:clamp(20px,2.3vw,28px);font-weight:900}
+.sectionTitle p{color:var(--muted);font-weight:600;width:100%}
+.tpgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;flex:1}
+.tp{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:16px;text-align:left;border:3px solid transparent;display:flex;flex-direction:column;gap:8px;min-height:150px;color:var(--ink);font-size:1em}
+.tp .num{font-weight:900;color:var(--c1);font-size:1.15em}
+.tp .hint{color:var(--muted);font-weight:700}
+.tp .txt{display:none;font-weight:600}
+.tp .el{display:none;font-size:.8em;font-weight:800;color:#fff;background:var(--c2);padding:3px 10px;border-radius:999px;align-self:flex-start}
+.tp.open{border-color:var(--c1);background:#fffef8}
+.tp.open .txt,.tp.open .el{display:block}
+.tp.open .el{display:inline-block}
+.tp.open .hint{display:none}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.note{color:var(--muted);font-weight:700}
+/* materi */
+.mcard{flex:1;display:flex;gap:20px;align-items:stretch}
+.mside{flex:0 0 30%;background:linear-gradient(160deg,var(--c1),var(--c2));color:#fff;border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.mside .ic{font-size:clamp(44px,6vw,72px)}
+.mside h3{font-size:clamp(20px,2.4vw,30px);line-height:1.15}
+.mside .tag{background:rgba(255,255,255,.22);padding:4px 12px;border-radius:999px;font-weight:800;font-size:.8em;align-self:flex-start}
+.mbody{flex:1;overflow:auto;max-height:62vh}
+.mbody p{margin-bottom:10px}
+.mbody ul,.mbody ol{padding-left:1.3em;margin-bottom:10px}
+.mbody li{margin-bottom:4px}
+.mbody table{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:.92em}
+.mbody th{background:var(--c3);text-align:left;padding:8px;border:1px solid #e2e6ef}
+.mbody td{padding:8px;border:1px solid #e2e6ef;vertical-align:top}
+.mbody .ex{background:#f4f7ff;border-left:5px solid var(--c2);padding:10px 14px;border-radius:10px;margin:8px 0;font-style:italic}
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.dot{width:13px;height:13px;border-radius:50%;background:#d5dbe8}
+.dot.on{background:var(--c1);transform:scale(1.25)}
+.dot.seen{background:var(--c2)}
+/* quiz */
+.qwrap{flex:1;display:flex;gap:18px}
+.qmain{flex:1;display:flex;flex-direction:column;gap:12px}
+.qtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.qtype{background:var(--c3);color:var(--c1);font-weight:900;padding:6px 12px;border-radius:999px;font-size:.82em}
+.qtp{color:var(--muted);font-weight:700;font-size:.85em}
+.progress{height:12px;background:#e6eaf2;border-radius:999px;overflow:hidden;flex:1;min-width:120px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2));width:0;transition:width .4s}
+.qtext{font-size:clamp(17px,1.9vw,23px);font-weight:800;line-height:1.35}
+.qcontext{background:#f4f7ff;border-left:5px solid var(--c2);border-radius:10px;padding:10px 14px;font-style:italic;white-space:pre-line}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{background:#fff;border:3px solid #dfe4ee;border-radius:14px;padding:14px 16px;text-align:left;font-size:1em;font-weight:700;color:var(--ink);min-height:62px;display:flex;align-items:center;gap:12px;transition:border-color .15s,background .15s}
+.opt .key{flex:none;width:34px;height:34px;border-radius:10px;background:var(--c3);color:var(--c1);display:grid;place-items:center;font-weight:900}
+.opt.sel{border-color:var(--c1);background:#fffbea}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--no);background:var(--nobg)}
+.opt.missed{border-color:var(--ok);border-style:dashed}
+.opt:disabled{cursor:default}
+.feedback{display:none;border-radius:14px;padding:14px 16px;font-weight:600}
+.feedback.show{display:block;animation:fade .3s}
+.feedback.ok{background:var(--okbg);border:2px solid var(--ok)}
+.feedback.no{background:var(--nobg);border:2px solid var(--no)}
+.feedback b{font-size:1.08em}
+.qside{flex:0 0 220px;display:flex;flex-direction:column;gap:12px}
+.stat{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:14px;text-align:center}
+.stat .big{font-size:2em;font-weight:900;color:var(--c1);line-height:1.1}
+.stat .lbl{color:var(--muted);font-weight:700;font-size:.85em}
+.qnav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.qn{width:30px;height:30px;border-radius:8px;background:#eef1f7;display:grid;place-items:center;font-weight:800;font-size:.8em;color:var(--muted)}
+.qn.cur{background:var(--c1);color:#fff}
+.qn.r{background:var(--ok);color:#fff}
+.qn.w{background:var(--no);color:#fff}
+/* matching */
+.match{display:flex;gap:14px;align-items:flex-start}
+.mrows{flex:1.4;display:flex;flex-direction:column;gap:8px}
+.mrow{display:flex;gap:8px;align-items:stretch}
+.mleft{flex:1;background:#f4f7ff;border-radius:12px;padding:10px 12px;font-weight:700;display:flex;align-items:center}
+.slot{flex:1;min-height:52px;border:3px dashed #c5cde0;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700;font-size:.85em;padding:4px;text-align:center;transition:background .15s,border-color .15s}
+.slot.hover,.slot.ready{border-color:var(--c1);background:#fffbea}
+.slot.right{border:3px solid var(--ok);background:var(--okbg)}
+.slot.wrong{border:3px solid var(--no);background:var(--nobg)}
+.bank{flex:1;display:flex;flex-direction:column;gap:8px;background:var(--c3);border-radius:14px;padding:10px;min-height:60px}
+.bank .lbl{font-weight:800;color:var(--c1);font-size:.85em}
+.chip2{background:#fff;border:3px solid var(--c2);border-radius:12px;padding:10px 12px;font-weight:800;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;width:100%;text-align:center}
+.chip2.picked{outline:4px solid var(--c1);background:#fffbea}
+.slot .chip2{border-color:var(--c1);padding:8px 10px}
+.slot.right .chip2{border-color:var(--ok);background:var(--okbg);color:#11643a}
+.slot.wrong .chip2{border-color:var(--no);background:var(--nobg);color:#8f1f1f}
+.slot.right .chip2::before{content:'✓ '}.slot.wrong .chip2::before{content:'✗ '}
+.ghost{position:fixed;pointer-events:none;z-index:70;opacity:.9;box-shadow:0 10px 24px rgba(0,0,0,.25);transform:rotate(-2deg)}
+@media (max-width:760px){.match{flex-direction:column}.bank{width:100%}}
+/* result */
+#result{gap:18px}
+.score{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff}
+.score .val{font-size:clamp(60px,9vw,110px);font-weight:900;line-height:1}
+.stars{font-size:clamp(34px,4.5vw,54px);letter-spacing:6px}
+.score .msg{font-size:1.1em;font-weight:700;max-width:26em}
+.review{flex:1.1;display:flex;flex-direction:column;gap:10px}
+.review ul{list-style:none;display:flex;flex-direction:column;gap:6px;overflow:auto;max-height:46vh}
+.review li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;background:#f7f9fc;font-weight:600;font-size:.92em}
+.review li span{flex:none;font-weight:900}
+.review .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(20,28,48,.55);display:none;place-items:center;z-index:50;padding:16px}
+.modal.show{display:grid}
+.modal .box{background:#fff;border-radius:var(--radius);padding:22px;max-width:920px;width:100%;max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.modal canvas{width:100%;height:auto;border-radius:10px;box-shadow:var(--shadow)}
+.modal input{font-size:1.05em;padding:12px;border-radius:12px;border:2px solid #d5dbe8;font-family:inherit}
+/* rotate */
+#rotate{position:fixed;inset:0;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:24px;z-index:60}
+#rotate .ph{font-size:70px;animation:rot 2s infinite}
+@keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+@media (orientation:portrait) and (max-width:760px){ body:not(.force) #rotate{display:flex} }
+@media (max-width:760px){
+  #start,.mcard,.qwrap,#result{flex-direction:column}
+  .mside{flex:none}.qside{flex:none;flex-direction:row}.qside .stat{flex:1}
+  .opts{grid-template-columns:1fr}
+  .steps{display:none}
+}
+@media (max-height:520px){
+  body{font-size:14px}
+  .app{padding:8px}
+  .topbar{padding:6px 10px;margin-bottom:8px}.logo{width:34px;height:34px;font-size:19px}
+  footer{display:none}
+  .hero h2{font-size:26px}.hero .dev{margin-top:10px;padding:8px 12px}
+  .howto{gap:6px}.howto ol{gap:2px}.howto input{padding:9px 12px;margin-top:3px}
+  .panel{padding:12px 14px}
+  .sectionTitle h2{font-size:19px}
+  .tp{min-height:110px;padding:10px}
+  .mcard{gap:10px}.mside{flex:0 0 24%;padding:14px}.mside .ic{font-size:38px}.mside h3{font-size:18px}
+  .mbody{max-height:calc(100vh - 140px)}
+  .mbody table{font-size:.88em}.mbody td,.mbody th{padding:5px 6px}
+  .wrapcol{gap:8px}
+  .qwrap{gap:10px}.qmain{gap:8px}.qtext{font-size:16px}
+  .opts{gap:7px}.opt{min-height:46px;padding:8px 12px}.opt .key{width:28px;height:28px}
+  .qside{flex:0 0 140px;gap:8px}.stat{padding:8px}.stat .big{font-size:1.35em}
+  .qn{width:24px;height:24px}
+  .btn{min-height:46px;padding:10px 18px}
+  .score .val{font-size:64px}.stars{font-size:32px}
+  .review ul{max-height:calc(100vh - 190px)}
+}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
+footer{text-align:center;color:var(--muted);font-weight:700;font-size:.78em;margin-top:12px}
+</style>
+</head>
+<body>
+<div id="rotate">
+  <div class="ph">📱</div>
+  <h2>Putar HP ke posisi mendatar</h2>
+  <p>Game ini dirancang untuk tampilan landscape agar lebih nyaman dimainkan.</p>
+  <button class="btn ghost" style="background:#fff" onclick="document.body.classList.add('force')">Tetap lanjutkan</button>
+</div>
+<canvas class="confetti" id="confetti"></canvas>
+<div class="app">
+  <div class="topbar">
+    <div class="logo">🤝</div>
+    <div><h1>Petualangan Negosiator Ulung</h1><small>Bab IV Teks Negosiasi</small></div>
+    <div class="steps" id="steps">
+      <span class="step" data-s="tp">Misi 1 · Tujuan</span>
+      <span class="step" data-s="materi">Misi 2 · Materi</span>
+      <span class="step" data-s="quiz">Misi 3 · Tantangan</span>
+    </div>
+    <span class="chip" id="pts">⭐ 0 poin</span>
+  </div>
+
+  <!-- START -->
+  <section class="screen show" id="start">
+    <div class="panel hero">
+      <span class="bubble" style="width:260px;height:260px;right:-70px;top:-80px"></span>
+      <span class="bubble" style="width:160px;height:160px;right:60px;bottom:-60px"></span>
+      <span class="badge">Bab IV Teks Negosiasi · Kelas X SMK</span>
+      <h2>Petualangan Negosiator Ulung</h2>
+      <p>Jadilah negosiator yang santun dan cerdas! Kenali unsur, struktur, dan bahasa teks negosiasi, lalu taklukkan 10 tantangan seputar transaksi di dunia keuangan.</p>
+      <div class="dev">Dikembangkan oleh<br><b>Arni Susanti Oktavia, M.Pd.</b><br>Guru Bahasa Indonesia · SMK Negeri 2 Wajo</div>
+    </div>
+    <div class="panel howto">
+      <h3>🧭 Petunjuk Bermain</h3>
+      <ol>
+        <li><b>Misi 1 – Tujuan:</b> sentuh setiap kartu untuk membuka tujuan pembelajaran.</li>
+        <li><b>Misi 2 – Materi:</b> jelajahi kartu materi satu per satu sampai selesai.</li>
+        <li><b>Misi 3 – Tantangan:</b> jawab 10 soal bernalar: 4 pilihan ganda, 2 benar-salah, 2 pilihan ganda kompleks (pilih semua jawaban benar), dan 2 menjodohkan (seret jawaban ke kotaknya, atau sentuh jawaban lalu sentuh kotaknya).</li>
+        <li>Setiap jawaban benar bernilai <b>10 poin</b>. Baca penjelasan setelah menjawab, ya!</li>
+        <li>Di akhir, lihat skormu dan unduh <b>sertifikat penyelesaian</b>.</li>
+      </ol>
+      <label for="nama">Tulis namamu (untuk sertifikat)
+        <input id="nama" maxlength="40" placeholder="Contoh: Nur Aisyah" autocomplete="off">
+      </label>
+      <button class="btn" onclick="go('tp')" style="margin-top:auto">🚀 Mulai Petualangan</button>
+    </div>
+  </section>
+
+  <!-- TP -->
+  <section class="screen" id="tp">
+    <div class="wrapcol">
+      <div class="sectionTitle"><h2>🎯 Misi 1: Tujuan Pembelajaran</h2><p>Sentuh setiap kartu untuk membuka tujuan yang akan kamu capai di bab ini.</p></div>
+      <div class="tpgrid" id="tpgrid"></div>
+      <div class="bar"><span class="note" id="tpnote"></span><button class="btn" id="toMateri" disabled onclick="go('materi')">Lanjut ke Materi ➜</button></div>
+    </div>
+  </section>
+
+  <!-- MATERI -->
+  <section class="screen" id="materi">
+    <div class="wrapcol">
+      <div class="mcard">
+        <div class="mside"><span class="tag" id="mtag"></span><div class="ic" id="mic"></div><h3 id="mtitle"></h3></div>
+        <div class="panel mbody" id="mbody"></div>
+      </div>
+      <div class="dots" id="dots"></div>
+      <div class="bar">
+        <button class="btn ghost small" id="mprev" onclick="mGo(-1)">⬅ Sebelumnya</button>
+        <span class="note" id="mcount"></span>
+        <button class="btn small" id="mnext" onclick="mGo(1)">Berikutnya ➜</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="screen" id="quiz">
+    <div class="qwrap">
+      <div class="panel qmain">
+        <div class="qtop"><span class="qtype" id="qtype"></span><span class="qtp" id="qtp"></span><div class="progress"><i id="qbar"></i></div></div>
+        <div class="qtext" id="qtext"></div>
+        <div class="qcontext" id="qctx" style="display:none"></div>
+        <div class="opts" id="opts"></div>
+        <div class="feedback" id="fb"></div>
+        <div class="bar"><span class="note" id="qhint"></span>
+          <div style="display:flex;gap:10px;margin-left:auto">
+            <button class="btn" id="check" onclick="checkMulti()" style="display:none">Periksa Jawaban</button>
+            <button class="btn" id="next" onclick="nextQ()" style="display:none">Soal Berikutnya ➜</button>
+          </div>
+        </div>
+      </div>
+      <div class="qside">
+        <div class="stat"><div class="big" id="sNo">1/10</div><div class="lbl">Soal</div></div>
+        <div class="stat"><div class="big" id="sPts">0</div><div class="lbl">Poin</div></div>
+        <div class="stat"><div class="big" id="sStreak">🔥 0</div><div class="lbl">Benar beruntun</div></div>
+        <div class="stat"><div class="qnav" id="qnav"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="screen" id="result">
+    <div class="panel score">
+      <div style="font-weight:800;opacity:.9">Skor Akhirmu</div>
+      <div class="val" id="rScore">0</div>
+      <div class="stars" id="rStars"></div>
+      <div class="msg" id="rMsg"></div>
+    </div>
+    <div class="panel review">
+      <h3 style="color:var(--c1)">📋 Rekap Jawaban</h3>
+      <ul id="rList"></ul>
+      <div class="acts">
+        <button class="btn" onclick="openCert()">🏅 Unduh Sertifikat</button>
+        <button class="btn ghost" onclick="restart()">🔁 Main Lagi</button>
+      </div>
+    </div>
+  </section>
+  <footer>Petualangan Negosiator Ulung · Pengembang: Arni Susanti Oktavia, M.Pd. · SMK Negeri 2 Wajo · Sumber materi: Buku Siswa Bahasa Indonesia Kelas X Edisi Revisi (Kemendikbudristek, 2023)</footer>
+</div>
+
+<div class="modal" id="certModal">
+  <div class="box">
+    <h3 style="color:var(--c1)">🏅 Sertifikat Penyelesaian</h3>
+    <label style="font-weight:800">Nama pada sertifikat
+      <input id="certName" maxlength="40" style="width:100%;margin-top:6px" oninput="drawCert()">
+    </label>
+    <canvas id="cert" width="1600" height="1131"></canvas>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" onclick="downloadCert()">⬇ Unduh Sertifikat (PNG)</button>
+      <button class="btn ghost" onclick="closeCert()">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = {"tp": [{"no": "10.11", "text": "Mengevaluasi pesan dan strategi tawar-menawar dalam simulasi negosiasi yang disimak.", "el": "Menyimak"}, {"no": "10.12", "text": "Membandingkan isi dua teks negosiasi dan menilai kredibilitasnya dengan sumber pendukung.", "el": "Membaca dan Memirsa"}, {"no": "10.13", "text": "Menganalisis struktur dan kaidah kebahasaan teks negosiasi.", "el": "Membaca dan Memirsa"}, {"no": "10.14", "text": "Menulis teks negosiasi berbentuk naratif dengan konteks transaksi di bidang keahliannya.", "el": "Menulis"}, {"no": "10.15", "text": "Memeragakan negosiasi secara santun hingga mencapai kesepakatan.", "el": "Berbicara dan Mempresentasikan"}], "materi": [{"icon": "🤝", "tag": "TP 10.11", "title": "Apa Itu Negosiasi?", "html": "<p><b>Negosiasi</b> adalah pembicaraan atau tawar-menawar antara dua pihak atau lebih yang berbeda kepentingan untuk mencapai <b>kesepakatan bersama</b>.</p><p>Tujuannya bukan mengalahkan lawan bicara, melainkan menemukan jalan tengah yang menguntungkan semua pihak (<i>win-win solution</i>). Jika negosiasi buntu, pihak ketiga yang netral (<b>mediator</b>) dapat membantu menengahi.</p><div class='ex'>Contoh: bendahara koperasi menawar harga alat tulis kepada pemilik toko agar sesuai dana koperasi, sementara toko tetap mendapat untung.</div>"}, {"icon": "🧩", "tag": "TP 10.11", "title": "Unsur Negosiasi", "html": "<table><tr><th>Unsur</th><th>Penjelasan</th><th>Contoh</th></tr><tr><td>Pihak</td><td>Dua pihak atau lebih yang bernegosiasi</td><td>Bendahara koperasi dan pemilik toko</td></tr><tr><td>Kepentingan</td><td>Hal yang ingin dicapai setiap pihak</td><td>Harga murah vs keuntungan toko</td></tr><tr><td>Alasan</td><td>Dasar permintaan, sebaiknya disertai data</td><td>“Dana kami hanya Rp1.500.000.”</td></tr><tr><td>Pengajuan</td><td>Permintaan awal</td><td>Meminta diskon 15%</td></tr><tr><td>Penawaran</td><td>Tawaran balik</td><td>Toko memberi 5%, lalu 10%</td></tr><tr><td>Persetujuan</td><td>Kesepakatan akhir</td><td>Diskon 10%, bayar dua tahap</td></tr></table>"}, {"icon": "🪜", "tag": "TP 10.13", "title": "Struktur Teks Negosiasi", "html": "<ol><li><b>Orientasi:</b> salam pembuka dan pengenalan masalah.</li><li><b>Pengajuan:</b> pihak pertama menyampaikan permintaan.</li><li><b>Penawaran:</b> kedua pihak saling menawar dengan alasan.</li><li><b>Persetujuan:</b> tercapai kesepakatan.</li><li><b>Penutup:</b> ucapan terima kasih atau salam perpisahan.</li></ol><div class='ex'>“Bagaimana kalau 10 persen, Pak?” → bagian penawaran.<br>“Baiklah, saya setuju.” → bagian persetujuan.</div>"}, {"icon": "💬", "tag": "TP 10.13", "title": "Kaidah Kebahasaan", "html": "<table><tr><th>Unsur</th><th>Ciri</th><th>Contoh</th></tr><tr><td>Pronomina</td><td>Kata ganti orang</td><td>saya, kami, kita, Anda, ia, beliau, mereka</td></tr><tr><td>Kalimat langsung</td><td>Ucapan persis, diapit tanda petik</td><td>“Berapa harganya, Pak?” tanya Irfan.</td></tr><tr><td>Deklaratif</td><td>Menyatakan informasi; tanda titik</td><td>Harga tas ini Rp350.000.</td></tr><tr><td>Interogatif</td><td>Menanyakan sesuatu; tanda tanya</td><td>Apakah bisa kurang?</td></tr><tr><td>Persuasif</td><td>Membujuk lawan bicara</td><td>Bagaimana kalau Rp300.000 saja, Bu?</td></tr><tr><td>Tuturan pasangan</td><td>Ucapan yang dibalas ucapan tertentu</td><td>meminta → memenuhi/menolak</td></tr></table><p>Ingat: kalimat berbentuk pertanyaan bisa berfungsi membujuk (persuasif).</p>"}, {"icon": "🔍", "tag": "TP 10.12", "title": "Membandingkan Teks dan Menguji Sumber", "html": "<p>Teks negosiasi dapat berbentuk <b>dialog</b>, <b>narasi</b>, atau <b>surat penawaran</b>. Surat penawaran berisi pengajuan awal; tawar-menawar belum terjadi.</p><p>Klaim seperti “harga termurah” perlu diuji. Sumber yang <b>kredibel</b> memenuhi tiga kriteria:</p><ul><li><b>Pembuatnya jelas</b> (lembaga, penulis, atau pengelola yang dapat ditelusuri).</li><li><b>Ada data atau bukti</b> (angka, daftar harga, rujukan).</li><li><b>Dapat dicek ulang</b> dengan sumber lain.</li></ul><div class='ex'>Catatan harga dari tiga toko lebih kuat daripada brosur bertuliskan “Termurah!”.</div>"}, {"icon": "✍️", "tag": "TP 10.14", "title": "Menulis Negosiasi Naratif", "html": "<p>Teks negosiasi naratif menyajikan negosiasi sebagai <b>cerita</b>: ada narasi tentang tokoh, latar, dan suasana, lalu ucapan tokoh ditulis sebagai kalimat langsung.</p><table><tr><th>Kaidah kalimat langsung</th><th>Contoh</th></tr><tr><td>Ucapan diapit tanda petik dan diawali huruf kapital</td><td>“Saya ingin meminjam modal usaha.”</td></tr><tr><td>Keterangan pembicara di belakang: ucapan diakhiri koma, tanda tanya, atau tanda seru di dalam petik; kata kerja tuturan huruf kecil</td><td>“Bunganya berapa persen, Bu?” tanya Pak Darma.</td></tr><tr><td>Keterangan pembicara di depan: diikuti koma sebelum petik</td><td>Bu Rina berkata, “Saya sanggup membayar.”</td></tr></table>"}, {"icon": "🎭", "tag": "TP 10.15", "title": "Memeragakan Negosiasi dengan Santun", "html": "<ul><li>Gunakan budaya pelayanan <b>5S</b>: senyum, salam, sapa, sopan, santun.</li><li>Atur <b>lafal, intonasi, volume, dan jeda</b>; tatap lawan bicara.</li><li>Tolak dengan santun dan tawarkan jalan keluar: <i>“Mohon maaf, aturan kami hanya membolehkan … . Namun, kami bisa menawarkan …”</i></li><li>Akhiri dengan kesepakatan dan ucapan terima kasih.</li></ul><p>Ciri negosiasi yang berhasil: kedua pihak mau berkompromi, alasan logis dan berdata, bahasa santun, dan tidak ada pihak yang dirugikan.</p>"}], "quiz": [{"type": "pg", "tp": "10.11", "ctx": "Raka, ketua panitia bazar, menyewa 3 tenda dari Bu Wati.\nBu Wati: “Harganya Rp300.000 per tenda untuk 2 hari.”\nRaka: “Anggaran kami hanya Rp750.000, Bu. Kalau Ibu tidak mau turun, kami cari tempat lain saja!”\nBu Wati: “Ya sudah, silakan kalau ada yang lebih murah.”\nRaka: “Maaf, Bu, saya terburu-buru. Bagaimana kalau Rp250.000 per tenda, dan kami pasang spanduk promosi usaha Ibu di pintu masuk bazar? Pengunjungnya sekitar 500 orang.”\nBu Wati: “Promosi itu menarik. Baiklah, Rp250.000 per tenda.”", "q": "Evaluasi yang paling tepat terhadap strategi negosiasi Raka adalah …", "opts": ["Raka berhasil karena ancamannya membuat Bu Wati takut kehilangan pelanggan.", "Raka awalnya memakai ancaman yang hampir membuat negosiasi buntu, lalu memperbaikinya dengan menawarkan keuntungan promosi sehingga kedua pihak diuntungkan.", "Negosiasi merugikan Bu Wati karena harga turun tanpa imbalan apa pun.", "Raka gagal bernegosiasi karena harga akhir masih melebihi anggaran panitia."], "ans": 1, "exp": "Ancaman membuat Bu Wati menolak. Kesepakatan baru tercapai setelah Raka meminta maaf dan menawarkan promosi kepada 500 pengunjung. Harga akhir Rp750.000 (3 × Rp250.000) pas dengan anggaran, dan Bu Wati mendapat promosi, sehingga keduanya diuntungkan."}, {"type": "mc", "tp": "10.13", "q": "Pasangkan setiap penggalan negosiasi dengan bagian strukturnya.", "pairs": [["“Selamat pagi, Pak. Saya Nisa, bendahara koperasi siswa.”", "Orientasi"], ["“Kami ingin membeli 300 pulpen dengan diskon 15 persen.”", "Pengajuan"], ["“Lima belas persen terlalu besar. Saya hanya bisa memberi 5 persen.”", "Penawaran"], ["“Baik, diskon 10 persen dan dibayar dua tahap.”", "Persetujuan"], ["“Terima kasih, Pak. Senang berbelanja di sini.”", "Penutup"]], "exp": "Negosiasi dibuka dengan orientasi (salam dan perkenalan), lalu pengajuan (permintaan awal), penawaran (tawaran balik), persetujuan (kesepakatan), dan penutup (terima kasih)."}, {"type": "pg", "tp": "10.12", "ctx": "Surat penawaran Tenda Berkah Wati menulis: “Kami penyedia tenda dengan harga termurah se-Kabupaten Wajo.”\nKartu D – Unggahan akun Instagram bertanda #endorse: “Tenda Berkah Wati termurah se-Wajo!”\nKartu E – Catatan panitia setelah menelepon tiga usaha (per tenda, 2 hari, termasuk pemasangan): Berkah Wati Rp300.000; Sejahtera Rp250.000; Mandiri Rp280.000.\nKartu F – Halaman Google Maps Berkah Wati: nilai 4,8 dari 35 ulasan; banyak ulasan memuji pemasangan yang rapi.", "q": "Simpulan yang paling logis berdasarkan ketiga sumber adalah …", "opts": ["Klaim “termurah” terbukti karena dipromosikan oleh akun Instagram.", "Klaim “termurah” terbukti karena nilai ulasannya tinggi.", "Klaim “termurah” tidak terbukti karena data Kartu E menunjukkan ada penyedia yang lebih murah, meskipun Kartu F menunjukkan layanannya baik.", "Tidak ada simpulan yang dapat diambil karena ketiga sumber sama-sama tidak dapat dipercaya."], "ans": 2, "exp": "Kartu E memuat data pembanding yang dapat dicek ulang, dan data itu menunjukkan Berkah Wati justru paling mahal. Kartu D adalah promosi berbayar. Kartu F menilai mutu layanan, bukan harga."}, {"type": "bs", "tp": "10.11", "ctx": "Petugas koperasi berkata kepada nasabah: “Mohon maaf, Pak, aturan koperasi membatasi pinjaman pertama Rp6.000.000. Namun, jika Bapak memberikan jaminan, kami dapat mempertimbangkan pinjaman Rp8.000.000.”", "q": "Tuturan petugas tersebut menolak permintaan nasabah secara santun sekaligus membuka peluang tercapainya kesepakatan.", "ans": true, "exp": "Benar. Petugas memakai ungkapan santun (“mohon maaf”), memberi alasan berupa aturan, lalu menawarkan jalan tengah berupa jaminan. Itulah strategi menolak yang tetap menjaga peluang kesepakatan."}, {"type": "pgk", "tp": "10.12", "ctx": "Teks A (dialog): Nisa menawar alat tulis seharga Rp1.800.000 kepada Pak Haris. Mereka sepakat diskon 10% (menjadi Rp1.620.000) dengan pembayaran dua tahap.\nTeks B (surat penawaran Toko ATK Sinar Siwa): alat tulis seharga Rp1.800.000 mendapat diskon 5% (menjadi Rp1.710.000) dan dibayar tunai saat barang diterima.", "q": "Pilih SEMUA pernyataan yang benar tentang perbandingan kedua teks.", "opts": ["Kedua teks membahas pembelian dengan harga awal yang sama.", "Diskon dalam Teks A lebih besar karena terjadi tawar-menawar.", "Teks B sudah memuat kesepakatan akhir kedua pihak.", "Cara pembayaran dalam kedua teks sama, yaitu tunai.", "Teks B dapat dipandang sebagai pengajuan awal sebelum terjadi negosiasi seperti dalam Teks A."], "ans": [0, 1, 4], "exp": "Harga awal keduanya Rp1.800.000. Diskon Teks A (10%) lebih besar karena hasil tawar-menawar. Teks B baru berupa pengajuan dari satu pihak. Cara bayarnya pun berbeda: dua tahap pada Teks A, tunai pada Teks B."}, {"type": "pg", "tp": "10.13", "ctx": "(1) “Assalamualaikum, Pak Ilham. Saya Dina, bendahara OSIS,” sapa Dina.\n(2) “Nasi kotak lengkap harganya Rp25.000,” jelas Pak Ilham.\n(3) “Anggaran kami hanya Rp800.000 untuk 40 kotak, Pak. Bisakah harganya dikurangi?” pinta Dina.\n(4) “Bagaimana kalau Rp20.000 per kotak, buahnya diganti kerupuk? OSIS juga akan memesan untuk setiap rapat bulanan,” bujuk Dina.\n(5) “Baiklah, Rp20.000 per kotak dengan kerupuk,” kata Pak Ilham.\n(6) “Terima kasih banyak, Pak,” ucap Dina.", "q": "Kalimat yang merupakan bagian penawaran sekaligus menggunakan kalimat persuasif ditandai dengan nomor …", "opts": ["(1)", "(3)", "(4)", "(5)"], "ans": 2, "exp": "Kalimat (4) menawarkan harga baru dan membujuk Pak Ilham dengan keuntungan pesanan rutin. Kalimat (1) adalah orientasi, (3) pengajuan permintaan, dan (5) persetujuan."}, {"type": "mc", "tp": "10.13", "q": "Pasangkan setiap kalimat dengan jenis kalimat atau unsur kebahasaan yang tepat.", "pairs": [["“Apakah biayanya boleh dicicil, Bu?”", "Kalimat interogatif"], ["“Ayo, Bu, ambil paket hemat ini, pasti lebih untung.”", "Kalimat persuasif"], ["Harga sewa tenda Rp300.000 per hari.", "Kalimat deklaratif"], ["“Silakan duduk, Pak.” – “Terima kasih, Bu.”", "Tuturan pasangan"]], "exp": "Kalimat interogatif menanyakan sesuatu, kalimat persuasif membujuk, kalimat deklaratif menyatakan informasi, dan tuturan pasangan adalah ucapan yang dibalas dengan ucapan yang sesuai."}, {"type": "bs", "tp": "10.15", "ctx": "Dalam bermain peran, seorang murid yang berperan sebagai teller bank berkata dengan suara keras sambil membelakangi nasabah: “Pokoknya harus lunas hari ini!”", "q": "Penampilan tersebut sudah sesuai dengan budaya pelayanan 5S karena pesannya disampaikan dengan tegas.", "ans": false, "exp": "Salah. Budaya 5S (senyum, salam, sapa, sopan, santun) menuntut sikap ramah, kontak mata, dan bahasa santun. Membelakangi nasabah dan berkata “pokoknya” justru tidak santun dan dapat membuat negosiasi buntu."}, {"type": "pg", "tp": "10.14", "ctx": "Draf teks negosiasi naratif seorang murid:\n“saya mau pinjam lima juta” kata Pak Basri. Petugas bilang tidak bisa karena harus ada jaminan. Pak Basri marah, lalu pulang.", "q": "Agar menjadi teks negosiasi naratif yang utuh, perbaikan yang paling tepat adalah …", "opts": ["Mengubah semua kalimat langsung menjadi kalimat tidak langsung.", "Menambahkan bagian penawaran dan persetujuan, misalnya Pak Basri menawarkan BPKB sebagai jaminan dan petugas menyetujui pinjaman yang disesuaikan, serta memperbaiki penulisan kalimat langsung.", "Menambahkan banyak tokoh baru agar ceritanya lebih ramai.", "Menghapus seluruh narasi sehingga hanya tersisa dialog."], "ans": 1, "exp": "Draf itu belum memiliki penawaran dan persetujuan, sehingga belum menjadi negosiasi. Penulisan kalimat langsungnya juga keliru: seharusnya “Saya ingin meminjam lima juta rupiah,” kata Pak Basri."}, {"type": "pgk", "tp": "10.15", "ctx": "Seorang nasabah meminta penundaan angsuran bulan ini karena usahanya sedang sepi.", "q": "Pilih SEMUA tanggapan petugas yang santun dan membuka peluang kesepakatan.", "opts": ["“Saya memahami keadaan Bapak. Bagaimana kalau bulan ini Bapak membayar setengah angsuran dulu?”", "“Itu urusan Bapak. Aturan tetap aturan.”", "“Mohon maaf, Pak, penundaan penuh tidak bisa, tetapi kami dapat menjadwalkan ulang angsuran dengan tambahan satu bulan.”", "“Kalau tidak bayar, nama Bapak akan kami umumkan.”", "“Boleh saya hitung dulu beberapa pilihan cicilan yang sesuai dengan penghasilan Bapak?”"], "ans": [0, 2, 4], "exp": "Tanggapan yang tepat menunjukkan empati, memakai bahasa santun, dan menawarkan jalan tengah. Menyalahkan atau mengancam nasabah tidak santun dan menutup peluang kesepakatan."}], "colors": ["#e8590c", "#0b9a8d", "#fff1e6"], "gameTitle": "Petualangan Negosiator Ulung", "babLabel": "Bab IV Teks Negosiasi", "fileTag": "BabIV"};
+const LET = ['A','B','C','D','E','F'];
+let state = {opened:new Set(), m:0, seen:new Set(), q:0, pts:0, streak:0, res:[], answered:false, sel:new Set()};
+
+function $(id){return document.getElementById(id)}
+function setPts(){ $('pts').textContent = '⭐ ' + state.pts + ' poin'; $('sPts').textContent = state.pts; }
+function setSteps(s){
+  const order=['tp','materi','quiz'];
+  document.querySelectorAll('.step').forEach(el=>{
+    const i=order.indexOf(el.dataset.s), c=order.indexOf(s);
+    el.className='step'+(el.dataset.s===s?' on':(c>i||s==='result'?' done':''));
+  });
+}
+function go(s){
+  document.querySelectorAll('.screen').forEach(e=>e.classList.remove('show'));
+  $(s).classList.add('show'); setSteps(s); window.scrollTo(0,0);
+  if(s==='tp') renderTP(); if(s==='materi') renderM(); if(s==='quiz') renderQ();
+  if(s==='result') renderResult();
+}
+/* ---------- sound ---------- */
+let actx=null;
+function beep(ok){ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+  const notes= ok?[523,659,784]:[330,247];
+  notes.forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;
+    o.connect(g);g.connect(actx.destination);const t=actx.currentTime+i*0.11;g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(0.18,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.18);o.start(t);o.stop(t+0.2);});
+ }catch(e){} }
+/* ---------- TP ---------- */
+function renderTP(){
+  const g=$('tpgrid'); g.innerHTML='';
+  DATA.tp.forEach((t,i)=>{
+    const b=document.createElement('button'); b.className='tp'+(state.opened.has(i)?' open':'');
+    b.innerHTML=`<span class="num">🎯 TP ${t.no}</span><span class="hint">Sentuh untuk membuka</span><span class="txt">${t.text}</span><span class="el">${t.el}</span>`;
+    b.onclick=()=>{ if(!state.opened.has(i)){state.opened.add(i); beep(true);} b.classList.add('open'); updTP(); };
+    g.appendChild(b);
+  }); updTP();
+}
+function updTP(){ const n=state.opened.size, t=DATA.tp.length;
+  $('tpnote').textContent = n<t ? `Kartu terbuka: ${n} dari ${t}` : '✅ Semua tujuan sudah kamu buka. Siap belajar!';
+  $('toMateri').disabled = n<t; }
+/* ---------- Materi ---------- */
+function renderM(){
+  const c=DATA.materi[state.m]; state.seen.add(state.m);
+  $('mtag').textContent=c.tag; $('mic').textContent=c.icon; $('mtitle').textContent=c.title; $('mbody').innerHTML=c.html; $('mbody').scrollTop=0;
+  const d=$('dots'); d.innerHTML='';
+  DATA.materi.forEach((_,i)=>{const s=document.createElement('span');s.className='dot'+(i===state.m?' on':(state.seen.has(i)?' seen':''));d.appendChild(s);});
+  $('mcount').textContent=`Kartu ${state.m+1} dari ${DATA.materi.length}`;
+  $('mprev').disabled = state.m===0;
+  $('mnext').textContent = state.m===DATA.materi.length-1 ? 'Mulai Tantangan 🏆' : 'Berikutnya ➜';
+}
+function mGo(k){ if(k>0 && state.m===DATA.materi.length-1){ go('quiz'); return; }
+  state.m=Math.max(0,Math.min(DATA.materi.length-1,state.m+k)); renderM(); }
+/* ---------- Quiz ---------- */
+const TYPE={pg:'Pilihan Ganda',bs:'Benar atau Salah',pgk:'Pilihan Ganda Kompleks',mc:'Menjodohkan'};
+function renderQ(){
+  const q=DATA.quiz[state.q]; state.answered=false; state.sel=new Set();
+  $('qtype').textContent=TYPE[q.type]; $('qtp').textContent='TP '+q.tp;
+  $('qbar').style.width=(state.q/DATA.quiz.length*100)+'%'; window.scrollTo(0,0);
+  $('qtext').innerHTML=q.q;
+  if(q.ctx){$('qctx').style.display='block';$('qctx').textContent=q.ctx;} else $('qctx').style.display='none';
+  const o=$('opts'); o.innerHTML='';
+  $('fb').className='feedback'; $('fb').innerHTML='';
+  $('next').style.display='none';
+  if(q.type==='mc'){ renderMatch(q); return; }
+  o.style.display='grid';
+  const opts = q.type==='bs' ? ['Benar','Salah'] : q.opts;
+  opts.forEach((t,i)=>{const b=document.createElement('button');b.className='opt';
+    b.innerHTML=`<span class="key">${q.type==='pgk'?'☐':LET[i]}</span><span>${t}</span>`;
+    b.onclick=()=>choose(i,b); o.appendChild(b);});
+  $('fb').className='feedback'; $('fb').innerHTML='';
+  $('next').style.display='none'; $('check').style.display = q.type==='pgk'?'inline-block':'none'; $('check').disabled=true;
+  $('qhint').textContent = q.type==='pgk' ? 'Pilih SEMUA jawaban yang benar, lalu tekan Periksa.' : 'Sentuh satu jawaban.';
+  $('sNo').textContent=(state.q+1)+'/'+DATA.quiz.length; $('sStreak').textContent='🔥 '+state.streak; setPts(); renderNav();
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+let picked=null;
+function renderMatch(q){
+  const o=$('opts'); o.style.display='block'; picked=null;
+  let rows=q.pairs.map((p,i)=>`<div class="mrow"><div class="mleft">${p[0]}</div><div class="slot" data-i="${i}">Seret jawaban ke sini</div></div>`).join('');
+  let order=shuffle(q.pairs.map((_,i)=>i));
+  let chips=order.map(i=>`<div class="chip2" data-v="${i}">${q.pairs[i][1]}</div>`).join('');
+  o.innerHTML=`<div class="match"><div class="mrows">${rows}</div><div class="bank" id="bank"><span class="lbl">Pilihan jawaban</span>${chips}</div></div>`;
+  $('check').style.display='inline-block'; $('check').disabled=true;
+  $('qhint').textContent='Seret setiap jawaban ke kotak yang sesuai (atau sentuh jawaban, lalu sentuh kotaknya).';
+  $('sNo').textContent=(state.q+1)+'/'+DATA.quiz.length; $('sStreak').textContent='🔥 '+state.streak; setPts(); renderNav();
+  o.querySelectorAll('.chip2').forEach(c=>attachDrag(c));
+  o.querySelectorAll('.slot').forEach(sl=>sl.addEventListener('click',()=>{
+    if(state.answered) return;
+    if(picked){ place(picked,sl); return; }
+    const c=sl.querySelector('.chip2'); if(c){ backToBank(c); }
+  }));
+}
+function slotText(sl){ if(!sl.querySelector('.chip2')) sl.textContent='Seret jawaban ke sini'; }
+function backToBank(c){ const sl=c.parentElement; $('bank').appendChild(c); if(sl.classList.contains('slot')) slotText(sl); c.classList.remove('picked'); updMatch(); }
+function place(c,sl){
+  const prev=c.parentElement;
+  const old=sl.querySelector('.chip2'); if(old && old!==c){ $('bank').appendChild(old); }
+  if(!sl.querySelector('.chip2')) sl.textContent='';
+  sl.appendChild(c); c.classList.remove('picked'); picked=null;
+  if(prev && prev.classList.contains('slot') && prev!==sl) slotText(prev);
+  document.querySelectorAll('.slot').forEach(x=>x.classList.remove('ready','hover')); updMatch(); }
+function updMatch(){ const all=[...document.querySelectorAll('.slot')]; $('check').disabled = !all.every(x=>x.querySelector('.chip2')); }
+function attachDrag(c){
+  let sx=0,sy=0,ghost=null,moved=false,over=null;
+  c.addEventListener('pointerdown',e=>{ if(state.answered) return; e.preventDefault(); sx=e.clientX; sy=e.clientY; moved=false;
+    c.setPointerCapture(e.pointerId); });
+  c.addEventListener('pointermove',e=>{ if(state.answered||!c.hasPointerCapture(e.pointerId)) return;
+    if(!moved && Math.hypot(e.clientX-sx,e.clientY-sy)>8){ moved=true; const r=c.getBoundingClientRect();
+      ghost=c.cloneNode(true); ghost.classList.add('ghost'); ghost.style.width=r.width+'px'; document.body.appendChild(ghost); }
+    if(moved){ ghost.style.left=(e.clientX-ghost.offsetWidth/2)+'px'; ghost.style.top=(e.clientY-ghost.offsetHeight/2)+'px';
+      const el=document.elementFromPoint(e.clientX,e.clientY); const sl=el&&el.closest('.slot');
+      if(over&&over!==sl) over.classList.remove('hover'); if(sl){sl.classList.add('hover'); over=sl;} } });
+  const end=e=>{ if(!c.hasPointerCapture(e.pointerId)) return; c.releasePointerCapture(e.pointerId);
+    if(over) over.classList.remove('hover');
+    if(moved){ if(ghost) ghost.remove(); ghost=null;
+      const el=document.elementFromPoint(e.clientX,e.clientY); const sl=el&&el.closest('.slot'); const bk=el&&el.closest('#bank');
+      if(sl) place(c,sl); else if(bk) backToBank(c); }
+    else { // tap
+      if(c.parentElement.classList.contains('slot')){ backToBank(c); return; }
+      if(picked===c){ c.classList.remove('picked'); picked=null; document.querySelectorAll('.slot').forEach(x=>x.classList.remove('ready')); return; }
+      if(picked) picked.classList.remove('picked'); picked=c; c.classList.add('picked');
+      document.querySelectorAll('.slot').forEach(x=>x.classList.add('ready')); } };
+  c.addEventListener('pointerup',end); c.addEventListener('pointercancel',e=>{ if(ghost) ghost.remove(); ghost=null; });
+}
+function finishMatch(){
+  const q=DATA.quiz[state.q]; state.answered=true; let ok=true;
+  document.querySelectorAll('.slot').forEach(sl=>{ const c=sl.querySelector('.chip2'); const good=c && c.dataset.v===sl.dataset.i;
+    sl.classList.add(good?'right':'wrong'); if(!good) ok=false; });
+  return ok;
+}
+function renderNav(){ const n=$('qnav'); n.innerHTML='';
+  DATA.quiz.forEach((_,i)=>{const s=document.createElement('span');
+    s.className='qn'+(i===state.q?' cur':'')+(state.res[i]===true?' r':state.res[i]===false?' w':''); s.textContent=i+1; n.appendChild(s);}); }
+function correctSet(q){ if(q.type==='bs') return new Set([q.ans?0:1]); if(q.type==='pg') return new Set([q.ans]); return new Set(q.ans); }
+function choose(i,b){
+  const q=DATA.quiz[state.q]; if(state.answered) return;
+  if(q.type==='pgk'){ if(state.sel.has(i)){state.sel.delete(i);b.classList.remove('sel');b.querySelector('.key').textContent='☐';}
+    else {state.sel.add(i);b.classList.add('sel');b.querySelector('.key').textContent='☑';}
+    $('check').disabled = state.sel.size===0; return; }
+  state.sel=new Set([i]); finish();
+}
+function checkMulti(){ const q=DATA.quiz[state.q]; if(state.answered) return; if(q.type==='mc'){ finish(); return; } if(state.sel.size) finish(); }
+function finish(){
+  const q=DATA.quiz[state.q]; state.answered=true;
+  let ok, cs=null;
+  if(q.type==='mc'){ ok=finishMatch(); }
+  else { cs=correctSet(q); ok = cs.size===state.sel.size && [...cs].every(x=>state.sel.has(x)); }
+  if(cs) document.querySelectorAll('#opts .opt').forEach((b,i)=>{ b.disabled=true;
+    if(cs.has(i) && state.sel.has(i)) b.classList.add('right');
+    else if(state.sel.has(i)) b.classList.add('wrong');
+    else if(cs.has(i)) b.classList.add(q.type==='pgk'?'missed':'right'); });
+  state.res[state.q]=ok;
+  if(ok){ state.pts+=10; state.streak++; beep(true); burst(40); } else { state.streak=0; beep(false); }
+  const fb=$('fb'); fb.className='feedback show '+(ok?'ok':'no');
+  let kunci;
+  if(q.type==='mc') kunci = '<br>'+q.pairs.map(p=>'• '+p[0]+' → <b>'+p[1]+'</b>').join('<br>');
+  else if(q.type==='bs') kunci = (q.ans?'Benar':'Salah');
+  else kunci = [...cs].sort().map(x=>LET[x]).join(', ');
+  fb.innerHTML = (ok?'<b>✅ Tepat sekali!</b> ':'<b>❌ Belum tepat.</b> Jawaban yang benar: <b>'+kunci+'</b>. ')+'<br>'+q.exp;
+  $('check').style.display='none'; $('next').style.display='inline-block';
+  $('next').textContent = state.q===DATA.quiz.length-1 ? 'Lihat Skor 🏁' : 'Soal Berikutnya ➜';
+  $('sStreak').textContent='🔥 '+state.streak; setPts(); renderNav();
+  setTimeout(()=>{fb.scrollIntoView({behavior:'smooth',block:'nearest'}); $('next').scrollIntoView({behavior:'smooth',block:'nearest'});},120);
+}
+function nextQ(){ if(state.q<DATA.quiz.length-1){state.q++;renderQ();} else { $('qbar').style.width='100%'; go('result'); } }
+/* ---------- Result ---------- */
+function stars(s){ return s>=85?3:s>=70?2:s>=50?1:0; }
+function renderResult(){
+  const s=state.pts; $('rScore').textContent=s;
+  const st=stars(s); $('rStars').textContent='★'.repeat(st)+'☆'.repeat(3-st);
+  const msg = s===100 ? 'Luar biasa! Kamu menguasai seluruh materi bab ini. Pertahankan semangat belajarmu!'
+    : s>=85 ? 'Hebat! Pemahamanmu sudah sangat baik. Sedikit lagi menuju sempurna!'
+    : s>=70 ? 'Bagus! Kamu sudah mencapai tujuan pembelajaran. Baca lagi penjelasan soal yang belum tepat, ya.'
+    : s>=50 ? 'Kamu sudah berusaha dengan baik. Ulangi Misi 2 (Materi), lalu coba lagi. Kamu pasti bisa!'
+    : 'Jangan menyerah! Setiap ahli pernah menjadi pemula. Pelajari materinya sekali lagi dan main lagi, ya.';
+  $('rMsg').textContent=msg;
+  const ul=$('rList'); ul.innerHTML='';
+  DATA.quiz.forEach((q,i)=>{const li=document.createElement('li');
+    const plain=q.q.replace(/<[^>]+>/g,'');
+    li.innerHTML=`<span>${state.res[i]?'✅':'❌'}</span><div><b>${i+1}. ${TYPE[q.type]} (TP ${q.tp})</b><br>${plain.length>110?plain.slice(0,110)+'…':plain}</div>`; ul.appendChild(li);});
+  if(s>=70) burst(160);
+}
+function restart(){ state={opened:new Set(),m:0,seen:new Set(),q:0,pts:0,streak:0,res:[],answered:false,sel:new Set()}; setPts(); go('start'); }
+/* ---------- Certificate ---------- */
+function openCert(){ $('certName').value = $('nama').value.trim(); $('certModal').classList.add('show'); drawCert(); }
+function closeCert(){ $('certModal').classList.remove('show'); }
+function wrapText(ctx,text,x,y,maxW,lh){ const words=text.split(' '); let line='',lines=[];
+  words.forEach(w=>{const t=line?line+' '+w:w; if(ctx.measureText(t).width>maxW && line){lines.push(line);line=w;} else line=t;}); lines.push(line);
+  lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lh)); }
+function drawCert(){
+  const c=$('cert'), x=c.getContext('2d'), W=c.width, H=c.height;
+  x.clearRect(0,0,W,H); x.fillStyle='#fffdf7'; x.fillRect(0,0,W,H);
+  const g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,DATA.colors[0]); g.addColorStop(1,DATA.colors[1]);
+  x.fillStyle=g; x.fillRect(0,0,W,26); x.fillRect(0,H-26,W,26); x.fillRect(0,0,26,H); x.fillRect(W-26,0,26,H);
+  x.strokeStyle=DATA.colors[0]; x.lineWidth=4; x.strokeRect(60,60,W-120,H-120);
+  x.globalAlpha=.08; x.fillStyle=DATA.colors[1]; x.beginPath(); x.arc(W-150,170,220,0,7); x.fill(); x.beginPath(); x.arc(140,H-140,180,0,7); x.fill(); x.globalAlpha=1;
+  x.textAlign='center'; x.fillStyle='#1f2a44';
+  x.font='700 34px Nunito, "Segoe UI", Arial'; x.fillText('SMK NEGERI 2 WAJO · BAHASA INDONESIA KELAS X',W/2,165);
+  x.fillStyle=DATA.colors[0]; x.font='900 96px Nunito, "Segoe UI", Arial'; x.fillText('SERTIFIKAT',W/2,290);
+  x.fillStyle='#1f2a44'; x.font='700 40px Nunito, "Segoe UI", Arial'; x.fillText('PENYELESAIAN GAME PEMBELAJARAN',W/2,350);
+  x.font='500 34px Nunito, "Segoe UI", Arial'; x.fillText('Diberikan kepada',W/2,440);
+  const nm=($('certName').value||'Nama Murid').trim();
+  let fs=82; do{ x.font='900 '+fs+'px Nunito, "Segoe UI", Arial'; fs-=4; } while(x.measureText(nm).width>1300 && fs>36); x.fillStyle=DATA.colors[1]; x.fillText(nm,W/2,545);
+  x.fillStyle=DATA.colors[0]; x.fillRect(W/2-330,570,660,5);
+  x.fillStyle='#1f2a44'; x.font='500 34px Nunito, "Segoe UI", Arial';
+  wrapText(x,`telah menyelesaikan game "${DATA.gameTitle}" (${DATA.babLabel}) dengan skor ${state.pts} dari 100.`,W/2,650,1200,48);
+  const st=stars(state.pts); x.font='60px Arial'; x.fillStyle='#f5b301'; x.fillText('★'.repeat(st)+'☆'.repeat(3-st),W/2,780);
+  const d=new Date(); const bln=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  x.fillStyle='#1f2a44'; x.font='500 30px Nunito, "Segoe UI", Arial'; x.fillText(`Siwa, ${d.getDate()} ${bln[d.getMonth()]} ${d.getFullYear()}`,W/2,860);
+  x.font='500 28px Nunito, "Segoe UI", Arial'; x.fillText('Pengembang Game / Guru Mata Pelajaran',W/2,930);
+  x.font='800 38px Nunito, "Segoe UI", Arial'; x.fillText('Arni Susanti Oktavia, M.Pd.',W/2,990);
+}
+function downloadCert(){ drawCert(); const c=$('cert'); const nm=($('certName').value||'Murid').trim().replace(/[^A-Za-z0-9 ]/g,'').replace(/\s+/g,'_');
+  const a=document.createElement('a'); a.download=`Sertifikat_${DATA.fileTag}_${nm||'Murid'}.png`;
+  try{ a.href=c.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove(); }catch(e){ alert('Sertifikat belum bisa diunduh di peramban ini. Silakan ambil tangkapan layar.'); } }
+/* ---------- Confetti ---------- */
+const cv=$('confetti'), cx=cv.getContext('2d'); let parts=[], anim=null;
+function resize(){cv.width=innerWidth;cv.height=innerHeight} addEventListener('resize',resize); resize();
+function burst(n){ const cols=[DATA.colors[0],DATA.colors[1],'#ffd23f','#3ddc97','#ff6b6b'];
+  for(let i=0;i<n;i++) parts.push({x:innerWidth/2,y:innerHeight*0.35,vx:(Math.random()-.5)*14,vy:Math.random()*-12-3,s:Math.random()*8+5,c:cols[i%cols.length],r:Math.random()*6,l:90});
+  if(!anim) loop(); }
+function loop(){ cx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.1;p.l--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);cx.restore();});
+  parts=parts.filter(p=>p.l>0&&p.y<cv.height+20); anim = parts.length? requestAnimationFrame(loop) : (cx.clearRect(0,0,cv.width,cv.height),null); }
+setPts();
+</script>
+</body>
+</html>
